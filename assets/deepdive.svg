@@ -31,11 +31,11 @@
 <circle cx="466" cy="53" r="5" fill="#9ece6a" class="led"/>
 <text x="454" y="57" text-anchor="end" font-size="11" class="d">Gi0/1 up/up</text>
 <text x="42" y="60" font-size="19" fill="#7dcfff" class="bold">Networking</text>
-<text x="42" y="100" font-size="14.5" class="v">Enterprise topologies in Cisco Packet Tracer</text>
-<text x="42" y="124" font-size="14.5" class="v">and GNS3: VLANs, routing, addressing plans. My</text>
-<text x="42" y="148" font-size="14.5" class="v">thesis automates GNS3 labs with Python, so</text>
-<text x="42" y="172" font-size="14.5" class="v">configs are generated and tested instead of</text>
-<text x="42" y="196" font-size="14.5" class="v">typed by hand.</text>
+<text x="42" y="100" font-size="14.5" class="v">Enterprise topologies in Packet Tracer and</text>
+<text x="42" y="124" font-size="14.5" class="v">GNS3, and FlavNetStack, my site that teaches</text>
+<text x="42" y="148" font-size="14.5" class="v">networking theory layer by layer on the OSI</text>
+<text x="42" y="172" font-size="14.5" class="v">model. My thesis automates GNS3 labs with</text>
+<text x="42" y="196" font-size="14.5" class="v">Python.</text>
 <rect x="510" y="20" width="470" height="186" rx="12" fill="#0b0e17" stroke="#7aa2f7" stroke-opacity=".5"/>
 <rect x="510" y="38" width="4" height="30" rx="2" fill="#7aa2f7"/>
 <circle cx="956" cy="53" r="5" fill="#9ece6a" class="led"/>

@@ -188,8 +188,8 @@ def section(name, prompt_cmd, title):
 # ───────────────────────── 3. deep dive ─────────────────────────
 DEEP = [
     ("Gi0/1", "Networking", CYAN,
-     "Enterprise topologies in Cisco Packet Tracer and GNS3: VLANs, routing, addressing plans. "
-     "My thesis automates GNS3 labs with Python, so configs are generated and tested instead of typed by hand."),
+     "Enterprise topologies in Packet Tracer and GNS3, and FlavNetStack, my site that teaches "
+     "networking theory layer by layer on the OSI model. My thesis automates GNS3 labs with Python."),
     ("Gi0/2", "Concurrency & Systems", BLUE,
      "OS work in C on Linux: synchronization, memory, multithreading. "
      "Now scaling it out: Laundry Booking runs Spring Boot microservices over Kafka, "
@@ -224,6 +224,9 @@ def deepdive():
 # ───────────────────────── 4. project cards ─────────────────────────
 # (slug, name, repo, year, category, description, tech)
 PROJECTS = [
+    ("flavnetstack", "FlavNetStack", "FlavNetStack", 2026, "NETWORKING",
+     "Networking theory, layer by layer, on the OSI model, with animated encapsulation.",
+     ["Astro", "TypeScript", "Tailwind CSS", "GSAP", "GitHub Pages"]),
     ("network-sim", "Enterprise Network Simulation", "Cisco-Enterprise-Network-Simulation", 2026, "NETWORKING",
      "Enterprise network topology designed and simulated in Cisco Packet Tracer.",
      ["Cisco IOS", "Packet Tracer"]),
@@ -268,7 +271,7 @@ PROJECTS = [
      ["HTML", "CSS", "JavaScript"]),
 ]
 # display order, top to bottom (slugs from PROJECTS)
-ORDER = ["revelo", "laundry-booking", "network-sim", "mp3-windows", "mp3-linux", "clarity-gym",
+ORDER = ["flavnetstack", "revelo", "laundry-booking", "network-sim", "mp3-windows", "mp3-linux", "clarity-gym",
          "system-monitor", "tictactoe", "exploding-kittens", "8086", "gym-manager", "os-core",
          "systemc-alu", "portfolio"]
 

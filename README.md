@@ -2,7 +2,7 @@
 
 <img src="./assets/header.svg" width="100%" alt="R1-UPT# show version — Flavius-Andrei Marian" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=7DCFFF&center=true&vCenter=true&width=700&lines=Network+automation+%C2%B7+GNS3+%2B+Python;Event-driven+microservices+%C2%B7+Kafka;Routing+%C2%B7+Switching+%C2%B7+Cisco+IOS;Software+Engineering+%40+UPT+%C2%B7+Year+4" alt="typing" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=7DCFFF&center=true&vCenter=true&width=700&lines=Network+automation+%C2%B7+GNS3+%2B+Python;FlavNetStack+%C2%B7+networking+layer+by+layer;Event-driven+microservices+%C2%B7+Kafka;Routing+%C2%B7+Switching+%C2%B7+Cisco+IOS;Software+Engineering+%40+UPT+%C2%B7+Year+4" alt="typing" />
 
 </div>
 
@@ -16,6 +16,7 @@
 
 <img src="./assets/section-projects.svg" width="100%" alt="Project Portfolio" />
 
+<a href="https://github.com/FlaviusMarian27/FlavNetStack"><img src="./assets/projects/flavnetstack.svg" width="100%" alt="FlavNetStack" /></a>
 <a href="https://github.com/FlaviusMarian27/Revelo"><img src="./assets/projects/revelo.svg" width="100%" alt="Rovelo" /></a>
 <a href="https://github.com/FlaviusMarian27/Laundry-booking"><img src="./assets/projects/laundry-booking.svg" width="100%" alt="Laundry Booking · Event-Driven" /></a>
 <a href="https://github.com/FlaviusMarian27/Cisco-Enterprise-Network-Simulation"><img src="./assets/projects/network-sim.svg" width="100%" alt="Enterprise Network Simulation" /></a>
@@ -84,6 +85,7 @@
 [![UPT](https://img.shields.io/badge/flavius.marian@student.upt.ro-11141f?style=for-the-badge&logo=maildotru&logoColor=7DCFFF)](mailto:flavius.marian@student.upt.ro)
 [![Mail](https://img.shields.io/badge/marianflavius27@yahoo.com-11141f?style=for-the-badge&logo=yahoo&logoColor=BB9AF7)](mailto:marianflavius27@yahoo.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-11141f?style=for-the-badge&logo=linkedin&logoColor=7AA2F7)](https://www.linkedin.com/in/flavius-andrei-marian/)
+[![FlavNetStack](https://img.shields.io/badge/FlavNetStack-11141f?style=for-the-badge&logo=astro&logoColor=7DCFFF)](https://flaviusmarian27.github.io/FlavNetStack/)
 [![Portfolio](https://img.shields.io/badge/Portfolio-11141f?style=for-the-badge&logo=githubpages&logoColor=9ECE6A)](https://flaviusmarian27.github.io/Flavius-Project/)
 
 </div>
