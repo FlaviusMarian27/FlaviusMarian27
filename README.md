@@ -54,8 +54,8 @@
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.shion.dev/api?username=FlaviusMarian27&show_icons=true&theme=tokyonight&hide_border=true&bg_color=11141f&count_private=true&include_all_commits=true&hide=stars,issues" />
-<img height="170" src="https://github-readme-stats.shion.dev/api/top-langs/?username=FlaviusMarian27&layout=compact&theme=tokyonight&hide_border=true&bg_color=11141f&langs_count=8&hide=jupyter%20notebook,qml,sip" />
+<img height="190" src="https://raw.githubusercontent.com/FlaviusMarian27/FlaviusMarian27/output/stats.svg" alt="GitHub stats" />
+<img height="190" src="https://raw.githubusercontent.com/FlaviusMarian27/FlaviusMarian27/output/langs.svg" alt="Top languages" />
 
 <br/><br/>
 
