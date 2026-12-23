@@ -25,6 +25,7 @@ jobs:
             dist/github-snake-dark.svg?palette=github-dark
 
       - name: Generate stats cards
+        continue-on-error: true   # never block the snake
         run: python3 gen_stats.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

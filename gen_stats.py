@@ -22,61 +22,76 @@ DIM, TXT = "#565f89", "#c0caf5"
 FONT = "Consolas,'JetBrains Mono','DejaVu Sans Mono','Courier New',monospace"
 PALETTE = [CYAN, BLUE, PINK, GREEN, YEL, RED, "#73daca", "#ff9e64", "#2ac3de", DIM]
 
-Q_USER = """query($login:String!){ user(login:$login){
-  name createdAt
-  pullRequests{ totalCount }
-  issues{ totalCount }
-  followers{ totalCount }
+Q_CONTRIB = """query($login:String!){ user(login:$login){ createdAt
   contributionsCollection{ totalCommitContributions restrictedContributionsCount
-    contributionCalendar{ totalContributions } }
-}}"""
-Q_REPOS = """query($login:String!,$after:String){ user(login:$login){
-  repositories(first:100, after:$after, ownerAffiliations:OWNER, isFork:false){
-    pageInfo{ hasNextPage endCursor }
-    nodes{ name stargazerCount
-      languages(first:20, orderBy:{field:SIZE, direction:DESC}){ edges{ size node{ name color } } } }
-  }}}"""
+    contributionCalendar{ totalContributions } } } }"""
+Q_PRS = """query($login:String!){ user(login:$login){ pullRequests{ totalCount } } }"""
+
+
+def _req(url, body=None):
+    hdr = {"Accept": "application/vnd.github+json", "User-Agent": "profile-stats"}
+    tok = os.environ.get("GITHUB_TOKEN")
+    if tok:
+        hdr["Authorization"] = f"Bearer {tok}"
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, headers=hdr)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
 
 
 def gql(query, **vars_):
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": query, "variables": vars_}).encode(),
-        headers={"Authorization": f"bearer {os.environ['GITHUB_TOKEN']}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.load(r)
-    if "errors" in data:
-        raise SystemExit(data["errors"])
-    return data["data"]
+    """Returns the data part even when GitHub reports partial errors; None on failure."""
+    try:
+        res = _req("https://api.github.com/graphql", {"query": query, "variables": vars_})
+    except Exception as e:  # noqa: BLE001
+        print("graphql failed:", e, file=sys.stderr)
+        return None
+    if res.get("errors"):
+        print("graphql errors:", res["errors"], file=sys.stderr)
+    return (res.get("data") or {}).get("user")
 
 
 def fetch():
-    u = gql(Q_USER, login=USER)["user"]
-    repos, after = [], None
+    s = {"contrib": None, "commits": None, "prs": None, "repos": 0, "stars": 0, "since": "", "langs": {}}
+    # repos + languages via REST (always readable for public repos)
+    page = 1
     while True:
-        page = gql(Q_REPOS, login=USER, after=after)["user"]["repositories"]
-        repos += page["nodes"]
-        if not page["pageInfo"]["hasNextPage"]:
+        repos = _req(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&page={page}")
+        for r in repos:
+            if r.get("fork"):
+                continue
+            s["repos"] += 1
+            s["stars"] += r.get("stargazers_count", 0)
+            if r["name"] in EXCLUDE_REPOS:
+                continue
+            try:
+                for lang, size in _req(r["languages_url"]).items():
+                    if lang not in HIDE_LANGS:
+                        s["langs"][lang] = s["langs"].get(lang, 0) + size
+            except Exception as e:  # noqa: BLE001
+                print("languages failed for", r["name"], e, file=sys.stderr)
+        if len(repos) < 100:
             break
-        after = page["pageInfo"]["endCursor"]
-    cc = u["contributionsCollection"]
-    langs = {}
-    for r in repos:
-        if r["name"] in EXCLUDE_REPOS:
-            continue
-        for e in r["languages"]["edges"]:
-            n = e["node"]["name"]
-            if n not in HIDE_LANGS:
-                langs[n] = langs.get(n, 0) + e["size"]
-    return {
-        "contrib": cc["contributionCalendar"]["totalContributions"],
-        "commits": cc["totalCommitContributions"] + cc["restrictedContributionsCount"],
-        "prs": u["pullRequests"]["totalCount"],
-        "repos": len(repos),
-        "stars": sum(r["stargazerCount"] for r in repos),
-        "since": u["createdAt"][:4],
-        "langs": langs,
-    }
+        page += 1
+    try:
+        s["since"] = _req(f"https://api.github.com/users/{USER}")["created_at"][:4]
+    except Exception as e:  # noqa: BLE001
+        print("user failed:", e, file=sys.stderr)
+    # contributions via GraphQL (best effort)
+    u = gql(Q_CONTRIB, login=USER)
+    if u and u.get("contributionsCollection"):
+        cc = u["contributionsCollection"]
+        s["contrib"] = cc["contributionCalendar"]["totalContributions"]
+        s["commits"] = cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
+    u = gql(Q_PRS, login=USER)
+    if u and u.get("pullRequests"):
+        s["prs"] = u["pullRequests"]["totalCount"]
+    else:
+        try:
+            s["prs"] = _req(f"https://api.github.com/search/issues?q=author:{USER}+type:pr&per_page=1")["total_count"]
+        except Exception as e:  # noqa: BLE001
+            print("pr search failed:", e, file=sys.stderr)
+    return s
 
 
 def head(w, h):
@@ -112,9 +127,9 @@ def stats_svg(s):
         dots = "." * (30 - len(k))
         o.append(f'<circle cx="30" cy="{y-5}" r="4" fill="{c}" class="led" style="animation-delay:{i*.25}s"/>')
         o.append(f'<text x="44" y="{y}" font-size="14" xml:space="preserve"><tspan fill="{TXT}">{k}</tspan>'
-                 f'<tspan fill="{DIM}"> {dots} </tspan><tspan fill="{c}" font-weight="700">{v:,}</tspan></text>')
+                 f'<tspan fill="{DIM}"> {dots} </tspan><tspan fill="{c}" font-weight="700">{"—" if v is None else f"{v:,}"}</tspan></text>')
     o.append(f'<text x="{W-24}" y="{H-18}" text-anchor="end" font-size="11" fill="{DIM}">'
-             f'on GitHub since {s["since"]} · auto-updated daily</text>')
+             f'{("on GitHub since " + s["since"] + " · ") if s["since"] else ""}auto-updated daily</text>')
     return "\n".join(o) + "\n</svg>"
 
 
