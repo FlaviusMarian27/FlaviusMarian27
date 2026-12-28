@@ -224,6 +224,9 @@ def deepdive():
 # ───────────────────────── 4. project cards ─────────────────────────
 # (slug, name, repo, year, category, description, tech)
 PROJECTS = [
+    ("project-pbd", "Hospital Database · PBD", "Project-PBD", 2026, "DATABASE",
+     "Relational hospital database: Chen E-R model normalized to 4NF, views and PL/SQL procedures.",
+     ["Oracle Database", "Oracle APEX", "SQL", "PL/SQL"]),
     ("flavnetstack", "FlavNetStack", "FlavNetStack", 2026, "NETWORKING",
      "Networking theory, layer by layer, on the OSI model, with animated encapsulation.",
      ["Astro", "TypeScript", "Tailwind CSS", "GSAP", "GitHub Pages"]),
@@ -271,7 +274,7 @@ PROJECTS = [
      ["HTML", "CSS", "JavaScript"]),
 ]
 # display order, top to bottom (slugs from PROJECTS)
-ORDER = ["flavnetstack", "revelo", "laundry-booking", "network-sim", "mp3-windows", "mp3-linux", "clarity-gym",
+ORDER = ["project-pbd", "flavnetstack", "revelo", "laundry-booking", "network-sim", "mp3-windows", "mp3-linux", "clarity-gym",
          "system-monitor", "tictactoe", "exploding-kittens", "8086", "gym-manager", "os-core",
          "systemc-alu", "portfolio"]
 
@@ -280,7 +283,7 @@ def ordered():
     return sorted(PROJECTS, key=lambda p: ORDER.index(p[0]))
 
 
-CAT_COLOR = {"NETWORKING": CYAN, "DISTRIBUTED": BLUE, "MOBILE": PINK, "SYSTEMS": BLUE, "FULL-STACK": GREEN, "LOW-LEVEL": PINK, "APPS": YEL, "WEB": YEL}
+CAT_COLOR = {"NETWORKING": CYAN, "DATABASE": "#73daca", "DISTRIBUTED": BLUE, "MOBILE": PINK, "SYSTEMS": BLUE, "FULL-STACK": GREEN, "LOW-LEVEL": PINK, "APPS": YEL, "WEB": YEL}
 
 
 def project_card(idx, p):

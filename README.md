@@ -16,6 +16,7 @@
 
 <img src="./assets/section-projects.svg" width="100%" alt="Project Portfolio" />
 
+<a href="https://github.com/FlaviusMarian27/Project-PBD"><img src="./assets/projects/project-pbd.svg" width="100%" alt="Hospital Database (PBD)" /></a>
 <a href="https://github.com/FlaviusMarian27/FlavNetStack"><img src="./assets/projects/flavnetstack.svg" width="100%" alt="FlavNetStack" /></a>
 <a href="https://github.com/FlaviusMarian27/Revelo"><img src="./assets/projects/revelo.svg" width="100%" alt="Rovelo" /></a>
 <a href="https://github.com/FlaviusMarian27/Laundry-booking"><img src="./assets/projects/laundry-booking.svg" width="100%" alt="Laundry Booking · Event-Driven" /></a>
